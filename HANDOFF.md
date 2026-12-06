@@ -1,5 +1,11 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-11-21 — Response 2 (Gaanth nested-rar import)
+Last updated: 2026-12-06 — Response 18 (Spider-Man won't play on Roku — diagnosis only)
+
+
+## 2026-12-06 R18 — "Spider-Man keeps crashing" — READ-ONLY diagnosis, nothing changed. [CHANGE: cowork | 2026-12-06]
+- Not a game (no Spider-Man on the G14). It's the movie "Spider-Man: Brand New Day (2026)" on the server, played on the Roku (JellyRock 3.5.0, 192.168.2.18) 2026-11-29: 3 tries, each stopped by the app at 10 s / 19 s / ~1 min. Server side was fine (FFmpeg DirectStream at 2x, exited on the client's "q").
+- File: 83 GB UHD Blu-ray REMUX, Dolby Vision **Profile 7 with enhancement layer**, 76 Mbps average. Jellyfin passes the video through tagged dvh1. Every DV file that plays fine on the Roku is Profile 5/8 at ~15 Mbps (MobLand S2 for 45 min).
+- Likely cause: the Roku can't decode DV P7 dual-layer (+ the bitrate is 5x what plays fine). Offered fixes: (a) lossless DV P7→P8 / HDR10 remux with dovi_tool for this file, (b) Radarr custom format so future grabs avoid DV-P7 remuxes (global), (c) re-grab a WEB-DL. Waiting on Shawn.
 
 ## 2026-11-21 R2 — "downloaded 22 GB series, not in Jellyfin" — FIXED (no config change). [CHANGE: claude-code | 2026-11-21]
 - Gaanth S01 (8 eps). "22 GB" = Sonarr showing the 2.8 GB release once per episode (8x). Real cause: release was a RAR
