@@ -1,5 +1,18 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-12-06 — Response 18 (Spider-Man won't play on Roku — diagnosis only)
+Last updated: 2026-12-13 — Response 1 (AirPods-case-as-mouse repo found — research only)
+
+## 2026-12-13 R1 — NEW TRACK: "AirPods case as a mouse" repo — READ-ONLY research, nothing changed. [CHANGE: cowork | 2026-12-13]
+- Repo Shawn means: **github.com/musubipapi/airpointer** (AirPointer, by @instantricecook, MIT, Swift + ObjC helpers + Orientation.js).
+  Closed AirPods Pro case = pointer, tap the front = click. NOT cloned yet.
+- Runs ONLY on macOS 26 + Apple Silicon (needs Xcode). Tested with AirPods Pro 3; Pro 2 "recognized, not tested".
+- Phones: no. No iOS/Android code; it drives the Mac cursor with macOS-only calls. A phone version = a rewrite, not a port.
+- Side effects the README lists: uses up diagnostic data stored on the case; some AirPods connection settings stay changed;
+  drops the BT link/audio on connect.
+- Related: starman-tech/mousepods = the LINUX one (Python, AirPods 3 / Pro, uses the BUDS not the closed case; documents Apple
+  RemoteHID over AACP). oscarcreatess/airpointer = a different same-name Mac repo (buds as air mouse). m-afham/AirCursor = head tracking, Mac.
+- Hardware gap: G14 has no AirPods paired (Galaxy Buds3, ULT WEAR, CMF Buds Pro 2); phone is a Pixel 9; no Mac known.
+- WAITING ON SHAWN: target (G14 Linux / Pixel 9 / other) and which AirPods he has. Likely path = port the closed-case trick
+  onto MousePods' Linux protocol work. Where the code lives (new folder vs own repo) not decided.
 
 
 ## 2026-12-06 R18 — "Spider-Man keeps crashing" — READ-ONLY diagnosis, nothing changed. [CHANGE: cowork | 2026-12-06]
