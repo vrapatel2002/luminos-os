@@ -1,5 +1,5 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-12-14 — Response 12 (earbuds-anc v0.4.1; dial read/set + turn/single/double PROVEN by live log)
+Last updated: 2026-12-14 — Response 13 (earbuds-anc v0.4.2: hold switch proven; new "presses only" option so volume cannot move)
 
 ## 2026-12-13 R2 — AirPods-case mouse: CODE READ, feasibility for Pixel / Samsung tab / other buds. READ-ONLY. [CHANGE: cowork | 2026-12-13]
 - Repo: **github.com/musubipapi/airpointer** (MIT, a73cc79). Read from a throwaway clone in the cloud workspace — NOT cloned on the G14.
@@ -65,6 +65,12 @@ Last updated: 2026-12-14 — Response 12 (earbuds-anc v0.4.1; dial read/set + tu
   switch ALREADY exists (hold = noise control -> toggles scroll/volume) but has NOT appeared in any log yet, same for triple = like.
   Side effect found in the raw table: writing dial hold = 0x0A also changed both BUDS' hold from 0x14 to 0x0A (bud hold now cycles all
   three ANC modes). Offered to put it back. Watch for a two-step jump ("5 -> 7") in `reel vol dial` = 100 ms too short.
+  **R13 — live log: HOLD TOGGLE PROVEN** (mode OFF/ON inside Instagram, ANC restored). Shawn: in scroll mode the volume still moves.
+  He was still on v0.4.0 (restore at +350 ms), so v0.4.1's 100 ms is untested. Root cause is physical: dial turn can only be "volume" or
+  "nothing" in the buds, the buds apply the step first, and no knob event is pushed to the app. v0.4.2 released: switch "Turning scrolls
+  too" in the Reel scroll card. OFF = in scroll mode the app writes dial turn = nothing (zero volume change, no slider), scroll with
+  single/double; on leaving scroll mode it writes turn = volume again. Needs the buds connected in the app. Untested on device.
+  Bonus: after a hold the buds report ANC value 4 = Adaptive per BudsLink (not added to AncMode yet). Triple = like still unseen.
   DO NOT GUESS AGAIN: get the Debug ID (app -> Live debug ON -> Copy debug ID) and read
   `curl -s "https://ntfy.sh/<id>/json?poll=1&since=30m"` from the G14. Also ask what "volume triggered" means: louder/quieter for real,
   or only the slider popping up (the popup cannot be hidden). Volume at 0/max still gives no step.
