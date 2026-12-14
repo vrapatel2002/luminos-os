@@ -1,5 +1,5 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-12-14 — Response 13 (earbuds-anc v0.4.2: hold switch proven; new "presses only" option so volume cannot move)
+Last updated: 2026-12-14 — Response 14 (explained why volume moves; proposed the "Media volume sync off" experiment)
 
 ## 2026-12-13 R2 — AirPods-case mouse: CODE READ, feasibility for Pixel / Samsung tab / other buds. READ-ONLY. [CHANGE: cowork | 2026-12-13]
 - Repo: **github.com/musubipapi/airpointer** (MIT, a73cc79). Read from a throwaway clone in the cloud workspace — NOT cloned on the G14.
@@ -71,6 +71,14 @@ Last updated: 2026-12-14 — Response 13 (earbuds-anc v0.4.2: hold switch proven
   too" in the Reel scroll card. OFF = in scroll mode the app writes dial turn = nothing (zero volume change, no slider), scroll with
   single/double; on leaving scroll mode it writes turn = volume again. Needs the buds connected in the app. Untested on device.
   Bonus: after a hold the buds report ANC value 4 = Adaptive per BudsLink (not added to AncMode yet). Triple = like still unseen.
+  **R14 — Shawn asked: why not block/sandbox the volume at phone level in scroll mode ("fake copy").** Answer given: with volume sync
+  (AVRCP absolute volume) the loudness knob lives INSIDE the buds; the phone only gets told afterwards, so nothing on the phone can stop
+  the sound changing. His sandbox idea IS possible in one case: if, with sync OFF (Samsung: Bluetooth > Advanced > Media volume sync;
+  Pixel: Developer options > Disable absolute volume), the buds send plain "volume up/down button" presses instead of changing
+  themselves. Then a MediaSession with a remote VolumeProvider (setPlaybackToRemote) would swallow those presses = fake volume, real
+  scroll, zero sound change. UNTESTED. Experiment asked of Shawn: sync off, play music, turn the dial -> does the tablet's slider move /
+  does the sound change. Slider moves = build the fake-volume version. Sound changes without the slider = dead end, keep v0.4.2 options.
+  No code changed this turn.
   DO NOT GUESS AGAIN: get the Debug ID (app -> Live debug ON -> Copy debug ID) and read
   `curl -s "https://ntfy.sh/<id>/json?poll=1&since=30m"` from the G14. Also ask what "volume triggered" means: louder/quieter for real,
   or only the slider popping up (the popup cannot be hidden). Volume at 0/max still gives no step.
