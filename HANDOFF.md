@@ -1,5 +1,5 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-12-14 — Response 6 (reel scroll v0.3.1: best-guess fixes for single/triple + volume; need the live log)
+Last updated: 2026-12-14 — Response 7 (reel scroll v0.3.2: phone volume buttons scrolled reels — fixed in code, untested)
 
 ## 2026-12-13 R2 — AirPods-case mouse: CODE READ, feasibility for Pixel / Samsung tab / other buds. READ-ONLY. [CHANGE: cowork | 2026-12-13]
 - Repo: **github.com/musubipapi/airpointer** (MIT, a73cc79). Read from a throwaway clone in the cloud workspace — NOT cloned on the G14.
@@ -29,6 +29,11 @@ Last updated: 2026-12-14 — Response 6 (reel scroll v0.3.1: best-guess fixes fo
   v0.3.1 released (NOT device-tested, both fixes are GUESSES, no log was available): presses — session also answers transport-control
   calls (onSkipToNext/onPlay/onPause/...) + more key codes; volume — one delayed restore 350 ms after the dial stops instead of an instant
   set-back (theory: instant set-back never reached the buds). Logs every event: `reel key`, `reel control`, `reel vol`.
+  **R7 — Shawn: "not working properly", phone volume buttons scroll reels even with no buds; fix that first.** v0.3.2 released: phone-button
+  detection was one 400 ms window after the key event; a HELD button (no further key events) or a late volume notice fell outside it.
+  Now = key down until 1.2 s after key up (`phoneButton()`), logged `reel phone key`. Untested on device. If it still scrolls and the
+  log has no `reel phone key` lines, onKeyEvent is not delivered -> re-toggle the accessibility service, else pick another signal.
+  Single/triple press + dial volume results for v0.3.1 still UNKNOWN (he only said "not working properly").
   DO NOT GUESS AGAIN: get the Debug ID (app -> Live debug ON -> Copy debug ID) and read
   `curl -s "https://ntfy.sh/<id>/json?poll=1&since=30m"` from the G14. Also ask what "volume triggered" means: louder/quieter for real,
   or only the slider popping up (the popup cannot be hidden). Volume at 0/max still gives no step.
