@@ -1,5 +1,5 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-12-14 — Response 10 (reel scroll v0.3.3; the NEXT signal is his DOUBLE press — dial mapping is the real blocker)
+Last updated: 2026-12-14 — Response 11 (earbuds-anc v0.4.0: app reads + sets the case dial itself; real-buds test pending)
 
 ## 2026-12-13 R2 — AirPods-case mouse: CODE READ, feasibility for Pixel / Samsung tab / other buds. READ-ONLY. [CHANGE: cowork | 2026-12-13]
 - Repo: **github.com/musubipapi/airpointer** (MIT, a73cc79). Read from a throwaway clone in the cloud workspace — NOT cloned on the G14.
@@ -50,6 +50,14 @@ Last updated: 2026-12-14 — Response 10 (reel scroll v0.3.3; the NEXT signal is
   captured gesture-set command (earbuds-anc AGENTS: never send guessed commands). Log was SILENT 17:17:32 -> 17:22 with scroll mode ON.
   v0.3.3 released: re-claims media keys every 20 s in scroll mode + `reel alive` / `reel app open` log lines. Untested on device.
   Asked Shawn: which device, and to set the dial in Nothing X or say yes to me researching the set-dial command.
+  **R11 — Shawn: turn-to-scroll died because he switched the dial's volume OFF in Nothing X; asked me to RE the dial settings.** Done from
+  open source, not guessed: gesture GET 0xC018 / SET 0xF003 `[01][dev][01][gesture][action]`, case dial = device 4, gestures single 1 /
+  double 2 / triple 3 / hold 7 / rotate 0x0A, actions 1 none / 2 play-pause / 8 skip back / 9 skip fwd / 0x0A noise control / 0x17 volume
+  (BudsLink + ear-web agree; table in earbuds-anc docs/RESEARCH.md). v0.4.0 released: app reads the table on connect (card shows "Dial
+  now: …", log `gestures raw=`), button "Set dial for reel scroll" writes single=skip fwd, double=skip back, triple=play/pause, turn=volume,
+  hold=noise control. Writes only on tap + only after a full read-back. NOT run on real buds yet. Dial settings live IN THE BUDS -> set
+  once on the Pixel (buds must be Connected in Buds ANC), then the tablet gets the same presses. Still unverified: turn -> tablet volume
+  (Media volume sync), triple=play/pause reaching our session, v0.3.1 delayed volume restore.
   DO NOT GUESS AGAIN: get the Debug ID (app -> Live debug ON -> Copy debug ID) and read
   `curl -s "https://ntfy.sh/<id>/json?poll=1&since=30m"` from the G14. Also ask what "volume triggered" means: louder/quieter for real,
   or only the slider popping up (the popup cannot be hidden). Volume at 0/max still gives no step.
