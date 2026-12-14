@@ -1,5 +1,5 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-12-13 — Response 2 (AirPods-case mouse: code read, phone/other-buds feasibility)
+Last updated: 2026-12-13 — Response 3 (CMF case dial -> scroll reels idea)
 
 ## 2026-12-13 R2 — AirPods-case mouse: CODE READ, feasibility for Pixel / Samsung tab / other buds. READ-ONLY. [CHANGE: cowork | 2026-12-13]
 - Repo: **github.com/musubipapi/airpointer** (MIT, a73cc79). Read from a throwaway clone in the cloud workspace — NOT cloned on the G14.
@@ -16,8 +16,14 @@ Last updated: 2026-12-13 — Response 2 (AirPods-case mouse: code read, phone/ot
   Sony ULT WEAR = best bet he owns; MousePods on the G14 can try it today. Phones: Android app is a new build (accessibility-service
   cursor); AirPods on Android blocked by the BT stack without root; he owns no AirPods anyway.
 - G14 paired: Galaxy Buds3, ULT WEAR, CMF Buds Pro 2. Phone Pixel 9, tablet Tab S9+.
-- NOTHING TESTED on hardware yet. WAITING ON SHAWN: (a) is the point the case gimmick (needs AirPods Pro 2/3) or "buds as an air
-  mouse on my devices"; (b) OK to try MousePods + ULT WEAR on the G14 as the first real test (needs a udev rule = /etc change + venv).
+- **R3 PIVOT (Shawn): real need = scroll reels from the CMF Buds Pro 2 CASE DIAL** (Pixel 9 + Tab S9+). Air-mouse idea is secondary now.
+  Dial ops: rotate + single/double/triple/long press, mapped in Nothing X to volume / play-pause / skip / ANC etc. They reach the phone
+  as ordinary media commands. Plan offered (NOT built): small Android app with an accessibility service — dial set to volume in
+  Nothing X; app sees media-volume step up/down -> does a swipe (next/prev reel) -> puts volume back. Same APK for Pixel + Samsung tab.
+  Unverified: (1) dial works while buds are worn + case closed in hand (expected), (2) whether presses can be caught (they go to
+  Instagram's player as play/pause/skip), (3) volume must not sit at 0/max. Could live inside his CMF buds Kotlin app (MemPalace wing
+  earbuds_anc, MASTER_PLAN.md). Nothing tested. WAITING ON SHAWN: go-ahead to build + a 10-second check that the dial changes volume
+  while a reel plays.
 
 ## 2026-12-06 R18 — "Spider-Man keeps crashing" — READ-ONLY diagnosis, nothing changed. [CHANGE: cowork | 2026-12-06]
 - Not a game (no Spider-Man on the G14). It's the movie "Spider-Man: Brand New Day (2026)" on the server, played on the Roku (JellyRock 3.5.0, 192.168.2.18) 2026-11-29: 3 tries, each stopped by the app at 10 s / 19 s / ~1 min. Server side was fine (FFmpeg DirectStream at 2x, exited on the client's "q").
