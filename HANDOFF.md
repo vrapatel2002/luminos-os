@@ -1,5 +1,5 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-12-14 — Response 9 (first LIVE LOG read: tablet, v0.3.2 — phone buttons fixed, only single press arrives)
+Last updated: 2026-12-14 — Response 10 (reel scroll v0.3.3; the NEXT signal is his DOUBLE press — dial mapping is the real blocker)
 
 ## 2026-12-13 R2 — AirPods-case mouse: CODE READ, feasibility for Pixel / Samsung tab / other buds. READ-ONLY. [CHANGE: cowork | 2026-12-13]
 - Repo: **github.com/musubipapi/airpointer** (MIT, a73cc79). Read from a throwaway clone in the cloud workspace — NOT cloned on the G14.
@@ -44,6 +44,12 @@ Last updated: 2026-12-14 — Response 9 (first LIVE LOG read: tablet, v0.3.2 —
   (buds change their own volume -> no scroll + real volume change; check Samsung Bluetooth "Media volume sync"), and double/triple never
   reach our session. Earlier "double works / single doesn't" was probably the Pixel = different behaviour per device. No code changed this
   turn. NEXT: same run on the Pixel with ITS debug ID; on the tablet turn on Media volume sync and retry the turn.
+  **R10 — Shawn: the scrolls in the log were his DOUBLE presses; single does nothing; "now the scroll is not working".** So the buds' dial
+  mapping is double = skip forward; single/triple send nothing that reaches the app (same picture as his first report). Root blocker =
+  the DIAL'S OWN SETTINGS, not the app: needs Nothing X (single Skip forward, double Skip back, triple Play/pause, hold Noise control) or a
+  captured gesture-set command (earbuds-anc AGENTS: never send guessed commands). Log was SILENT 17:17:32 -> 17:22 with scroll mode ON.
+  v0.3.3 released: re-claims media keys every 20 s in scroll mode + `reel alive` / `reel app open` log lines. Untested on device.
+  Asked Shawn: which device, and to set the dial in Nothing X or say yes to me researching the set-dial command.
   DO NOT GUESS AGAIN: get the Debug ID (app -> Live debug ON -> Copy debug ID) and read
   `curl -s "https://ntfy.sh/<id>/json?poll=1&since=30m"` from the G14. Also ask what "volume triggered" means: louder/quieter for real,
   or only the slider popping up (the popup cannot be hidden). Volume at 0/max still gives no step.
