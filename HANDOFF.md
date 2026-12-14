@@ -1,5 +1,5 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-12-14 — Response 11 (earbuds-anc v0.4.0: app reads + sets the case dial itself; real-buds test pending)
+Last updated: 2026-12-14 — Response 12 (earbuds-anc v0.4.1; dial read/set + turn/single/double PROVEN by live log)
 
 ## 2026-12-13 R2 — AirPods-case mouse: CODE READ, feasibility for Pixel / Samsung tab / other buds. READ-ONLY. [CHANGE: cowork | 2026-12-13]
 - Repo: **github.com/musubipapi/airpointer** (MIT, a73cc79). Read from a throwaway clone in the cloud workspace — NOT cloned on the G14.
@@ -58,6 +58,13 @@ Last updated: 2026-12-14 — Response 11 (earbuds-anc v0.4.0: app reads + sets t
   hold=noise control. Writes only on tap + only after a full read-back. NOT run on real buds yet. Dial settings live IN THE BUDS -> set
   once on the Pixel (buds must be Connected in Buds ANC), then the tablet gets the same presses. Still unverified: turn -> tablet volume
   (Media volume sync), triple=play/pause reaching our session, v0.3.1 delayed volume restore.
+  **R12 — PROVEN via live log (tablet, v0.4.0, buds connected in the app on the tablet):** gesture read matched his settings; set button
+  wrote 5 slots, read-back correct; turn -> scroll + volume restore 6->5 every time, no drift; single = NEXT, double = PREVIOUS both
+  scroll. Shawn: "working", but the turn still nudges volume + wants long press as the switch. Facts: the nudge is the one-step blip before
+  our set-back (buds change their own volume first) -> v0.4.1 cuts the delay 350 -> 100 ms; the slider popup can't be hidden. The hold
+  switch ALREADY exists (hold = noise control -> toggles scroll/volume) but has NOT appeared in any log yet, same for triple = like.
+  Side effect found in the raw table: writing dial hold = 0x0A also changed both BUDS' hold from 0x14 to 0x0A (bud hold now cycles all
+  three ANC modes). Offered to put it back. Watch for a two-step jump ("5 -> 7") in `reel vol dial` = 100 ms too short.
   DO NOT GUESS AGAIN: get the Debug ID (app -> Live debug ON -> Copy debug ID) and read
   `curl -s "https://ntfy.sh/<id>/json?poll=1&since=30m"` from the G14. Also ask what "volume triggered" means: louder/quieter for real,
   or only the slider popping up (the popup cannot be hidden). Volume at 0/max still gives no step.
