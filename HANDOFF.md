@@ -1,5 +1,5 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-12-14 — Response 5 (reel scroll v0.3.0: hold = mode, presses = next/previous/like; device test pending)
+Last updated: 2026-12-14 — Response 6 (reel scroll v0.3.1: best-guess fixes for single/triple + volume; need the live log)
 
 ## 2026-12-13 R2 — AirPods-case mouse: CODE READ, feasibility for Pixel / Samsung tab / other buds. READ-ONLY. [CHANGE: cowork | 2026-12-13]
 - Repo: **github.com/musubipapi/airpointer** (MIT, a73cc79). Read from a throwaway clone in the cloud workspace — NOT cloned on the G14.
@@ -24,8 +24,14 @@ Last updated: 2026-12-14 — Response 5 (reel scroll v0.3.0: hold = mode, presse
   only in scroll mode: single(skip fwd) = next, double(skip back) = previous, triple(play/pause) = like (double-tap).
   Shawn must map the dial in Nothing X (rotate Volume, single Skip forward, double Skip back, triple Play/pause, hold Noise control), then
   force-close Nothing X (one RFCOMM owner) and have the buds Connected in Buds ANC. Fallback switch in the app: "Start scrolling as soon
-  as the app opens". RISKS to check first if he reports a miss: (1) media keys not reaching our session (look for `reel scroll key` in the
-  app log), (2) no EVT_ANC on a dial hold (look for `reel scroll mode ON`), (3) ANC chime on every hold. Volume at 0/max still gives no step.
+  as the app opens".
+  **R6 — Shawn tested v0.3.0:** hold/mode OK, DOUBLE (previous) OK, SINGLE (next) + TRIPLE (like) do nothing, volume still moves on turn.
+  v0.3.1 released (NOT device-tested, both fixes are GUESSES, no log was available): presses — session also answers transport-control
+  calls (onSkipToNext/onPlay/onPause/...) + more key codes; volume — one delayed restore 350 ms after the dial stops instead of an instant
+  set-back (theory: instant set-back never reached the buds). Logs every event: `reel key`, `reel control`, `reel vol`.
+  DO NOT GUESS AGAIN: get the Debug ID (app -> Live debug ON -> Copy debug ID) and read
+  `curl -s "https://ntfy.sh/<id>/json?poll=1&since=30m"` from the G14. Also ask what "volume triggered" means: louder/quieter for real,
+  or only the slider popping up (the popup cannot be hidden). Volume at 0/max still gives no step.
 
 ## 2026-12-06 R18 — "Spider-Man keeps crashing" — READ-ONLY diagnosis, nothing changed. [CHANGE: cowork | 2026-12-06]
 - Not a game (no Spider-Man on the G14). It's the movie "Spider-Man: Brand New Day (2026)" on the server, played on the Roku (JellyRock 3.5.0, 192.168.2.18) 2026-11-29: 3 tries, each stopped by the app at 10 s / 19 s / ~1 min. Server side was fine (FFmpeg DirectStream at 2x, exited on the client's "q").
