@@ -1,5 +1,5 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-12-14 — Response 8 (waiting for the Buds ANC Debug ID to read the live log)
+Last updated: 2026-12-14 — Response 9 (first LIVE LOG read: tablet, v0.3.2 — phone buttons fixed, only single press arrives)
 
 ## 2026-12-13 R2 — AirPods-case mouse: CODE READ, feasibility for Pixel / Samsung tab / other buds. READ-ONLY. [CHANGE: cowork | 2026-12-13]
 - Repo: **github.com/musubipapi/airpointer** (MIT, a73cc79). Read from a throwaway clone in the cloud workspace — NOT cloned on the G14.
@@ -36,6 +36,14 @@ Last updated: 2026-12-14 — Response 8 (waiting for the Buds ANC Debug ID to re
   Single/triple press + dial volume results for v0.3.1 still UNKNOWN (he only said "not working properly").
   R8 — Shawn offered the Debug ID. Plan: he turns Live debug ON, pastes the ID, then does phone tap / phone hold / dial turn / single /
   double / triple / hold in Instagram, one at a time; I read ntfy from the G14 and fix from what the log shows.
+  **R9 — FIRST REAL EVIDENCE (ntfy topic budsanc-e8125d3f466c4d60bfb9 = the TAB S9+ install, SM-X810, Android 16, v0.3.2; the Pixel
+  install has a different ID).** 17:13–17:17 log: phone volume buttons 6x -> all `reel vol real change`, zero scrolls = v0.3.2 FIX PROVEN on
+  the tablet. Dial: ONLY `KEYCODE_MEDIA_NEXT` arrived (4x, each scrolled next). ZERO MEDIA_PREVIOUS, ZERO play/pause, ZERO `reel control`,
+  ZERO `reel vol dial` although Shawn "tried many clicks". No STATE/rx lines = buds not connected in the app on the tablet (so no hold
+  toggle there; scroll mode came on by the auto switch). Reading: on the tablet the dial TURN never changes the tablet's media volume
+  (buds change their own volume -> no scroll + real volume change; check Samsung Bluetooth "Media volume sync"), and double/triple never
+  reach our session. Earlier "double works / single doesn't" was probably the Pixel = different behaviour per device. No code changed this
+  turn. NEXT: same run on the Pixel with ITS debug ID; on the tablet turn on Media volume sync and retry the turn.
   DO NOT GUESS AGAIN: get the Debug ID (app -> Live debug ON -> Copy debug ID) and read
   `curl -s "https://ntfy.sh/<id>/json?poll=1&since=30m"` from the G14. Also ask what "volume triggered" means: louder/quieter for real,
   or only the slider popping up (the popup cannot be hidden). Volume at 0/max still gives no step.
