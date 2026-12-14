@@ -1,5 +1,5 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-12-14 — Response 7 (reel scroll v0.3.2: phone volume buttons scrolled reels — fixed in code, untested)
+Last updated: 2026-12-14 — Response 8 (waiting for the Buds ANC Debug ID to read the live log)
 
 ## 2026-12-13 R2 — AirPods-case mouse: CODE READ, feasibility for Pixel / Samsung tab / other buds. READ-ONLY. [CHANGE: cowork | 2026-12-13]
 - Repo: **github.com/musubipapi/airpointer** (MIT, a73cc79). Read from a throwaway clone in the cloud workspace — NOT cloned on the G14.
@@ -34,6 +34,8 @@ Last updated: 2026-12-14 — Response 7 (reel scroll v0.3.2: phone volume button
   Now = key down until 1.2 s after key up (`phoneButton()`), logged `reel phone key`. Untested on device. If it still scrolls and the
   log has no `reel phone key` lines, onKeyEvent is not delivered -> re-toggle the accessibility service, else pick another signal.
   Single/triple press + dial volume results for v0.3.1 still UNKNOWN (he only said "not working properly").
+  R8 — Shawn offered the Debug ID. Plan: he turns Live debug ON, pastes the ID, then does phone tap / phone hold / dial turn / single /
+  double / triple / hold in Instagram, one at a time; I read ntfy from the G14 and fix from what the log shows.
   DO NOT GUESS AGAIN: get the Debug ID (app -> Live debug ON -> Copy debug ID) and read
   `curl -s "https://ntfy.sh/<id>/json?poll=1&since=30m"` from the G14. Also ask what "volume triggered" means: louder/quieter for real,
   or only the slider popping up (the popup cannot be hidden). Volume at 0/max still gives no step.
