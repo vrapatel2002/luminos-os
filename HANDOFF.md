@@ -1,19 +1,23 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-12-13 — Response 1 (AirPods-case-as-mouse repo found — research only)
+Last updated: 2026-12-13 — Response 2 (AirPods-case mouse: code read, phone/other-buds feasibility)
 
-## 2026-12-13 R1 — NEW TRACK: "AirPods case as a mouse" repo — READ-ONLY research, nothing changed. [CHANGE: cowork | 2026-12-13]
-- Repo Shawn means: **github.com/musubipapi/airpointer** (AirPointer, by @instantricecook, MIT, Swift + ObjC helpers + Orientation.js).
-  Closed AirPods Pro case = pointer, tap the front = click. NOT cloned yet.
-- Runs ONLY on macOS 26 + Apple Silicon (needs Xcode). Tested with AirPods Pro 3; Pro 2 "recognized, not tested".
-- Phones: no. No iOS/Android code; it drives the Mac cursor with macOS-only calls. A phone version = a rewrite, not a port.
-- Side effects the README lists: uses up diagnostic data stored on the case; some AirPods connection settings stay changed;
-  drops the BT link/audio on connect.
-- Related: starman-tech/mousepods = the LINUX one (Python, AirPods 3 / Pro, uses the BUDS not the closed case; documents Apple
-  RemoteHID over AACP). oscarcreatess/airpointer = a different same-name Mac repo (buds as air mouse). m-afham/AirCursor = head tracking, Mac.
-- Hardware gap: G14 has no AirPods paired (Galaxy Buds3, ULT WEAR, CMF Buds Pro 2); phone is a Pixel 9; no Mac known.
-- WAITING ON SHAWN: target (G14 Linux / Pixel 9 / other) and which AirPods he has. Likely path = port the closed-case trick
-  onto MousePods' Linux protocol work. Where the code lives (new folder vs own repo) not decided.
-
+## 2026-12-13 R2 — AirPods-case mouse: CODE READ, feasibility for Pixel / Samsung tab / other buds. READ-ONLY. [CHANGE: cowork | 2026-12-13]
+- Repo: **github.com/musubipapi/airpointer** (MIT, a73cc79). Read from a throwaway clone in the cloud workspace — NOT cloned on the G14.
+- How it works (from Sources/ClosedCaseMotion/CaseSustainedRenewal.m): opens Apple's AACP channel (L2CAP PSM 0x1001) through PRIVATE
+  macOS IOBluetooth/CoreBluetooth classes, starts the buds' accel+gyro stream, and keeps the closed case awake by poking the CASE's
+  diagnostic (MTIC) channel once a second. Model-checked to AirPods Pro. Firmware ends a session ~30 min after lid close.
+- Portable part: Session/Orientation.js (139 lines, gyro+accel -> screen position) + ClosedCaseTap.swift (tap from accel spike).
+  Any device that gives raw accel+gyro can reuse these. The Bluetooth half is AirPods-only.
+- starman-tech/mousepods (Linux, Python, 2c1ab41): same PSM 0x1001 with NO root on Linux; README says Android "not yet: needs a
+  Bluetooth stack that allows the AirPods channel". docs/HEADSETS.md: also reads Android head-tracker HID headsets — **Sony ULT Wear
+  listed (experimental)**, Pixel Buds Pro; Galaxy Buds = "planned (Samsung's own protocol)".
+- Verdicts given to Shawn: CMF Buds Pro 2 = almost certainly no (spatial audio is HRTF-only, no head tracking; no motion stream known —
+  one check left: Gadgetbridge/BudsLink source or an HCI snoop). Galaxy Buds3 = has the sensor, Samsung-locked, proprietary protocol.
+  Sony ULT WEAR = best bet he owns; MousePods on the G14 can try it today. Phones: Android app is a new build (accessibility-service
+  cursor); AirPods on Android blocked by the BT stack without root; he owns no AirPods anyway.
+- G14 paired: Galaxy Buds3, ULT WEAR, CMF Buds Pro 2. Phone Pixel 9, tablet Tab S9+.
+- NOTHING TESTED on hardware yet. WAITING ON SHAWN: (a) is the point the case gimmick (needs AirPods Pro 2/3) or "buds as an air
+  mouse on my devices"; (b) OK to try MousePods + ULT WEAR on the G14 as the first real test (needs a udev rule = /etc change + venv).
 
 ## 2026-12-06 R18 — "Spider-Man keeps crashing" — READ-ONLY diagnosis, nothing changed. [CHANGE: cowork | 2026-12-06]
 - Not a game (no Spider-Man on the G14). It's the movie "Spider-Man: Brand New Day (2026)" on the server, played on the Roku (JellyRock 3.5.0, 192.168.2.18) 2026-11-29: 3 tries, each stopped by the app at 10 s / 19 s / ~1 min. Server side was fine (FFmpeg DirectStream at 2x, exited on the client's "q").
