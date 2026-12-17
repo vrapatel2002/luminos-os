@@ -1,5 +1,10 @@
 # HANDOFF.md — continue-from-here note (single source, overwritten in place)
-Last updated: 2026-12-14 — Response 14 (explained why volume moves; proposed the "Media volume sync off" experiment)
+Last updated: 2026-12-17 — Response 15 (Shawn back on the reel-scroll track; waiting on his sync-off test result)
+
+
+## Spider-Man won't play (2026-12-17, media chat) — DIAGNOSED, fix awaiting Shawn's go
+- BUG-240: only DV P7+EL file (83 GB, 76 Mbit/s). Chrome step deployed (wrapper strips leftover EL when DV already removed; TV untouched). Waiting on Shawn: Chrome test MobLand S02E10 (control) then Spider-Man.
+  Proposed: auto-convert P7 → P8.1 (drop EL) on import + sweep existing. Waiting for Shawn's yes and his on-screen symptom.
 
 ## 2026-12-13 R2 — AirPods-case mouse: CODE READ, feasibility for Pixel / Samsung tab / other buds. READ-ONLY. [CHANGE: cowork | 2026-12-13]
 - Repo: **github.com/musubipapi/airpointer** (MIT, a73cc79). Read from a throwaway clone in the cloud workspace — NOT cloned on the G14.
